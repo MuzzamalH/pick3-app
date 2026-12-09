@@ -1,0 +1,14 @@
+# Pick 3 Planner App — keep the app always up to date and private from search engines
+<IfModule mod_headers.c>
+  <FilesMatch "^(sw\.js|index\.html|manifest\.json|app\.js|app\.css)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+  Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} off
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+AddType application/manifest+json .webmanifest
+AddType font/woff2 .woff2
